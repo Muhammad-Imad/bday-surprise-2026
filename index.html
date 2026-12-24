@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17121f">
+<title>1 new deployment for you</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17121f; --panel:#201929; --bar:#2a2136; --line:#3b2f4b;
+  --text:#f4eef9; --dim:#ab9dbd; --pink:#ff4fa3; --lime:#b9f23c; --amber:#ffc861;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --body:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:500 1.125rem/1.55 var(--body);padding-bottom:calc(44px + env(safe-area-inset-bottom));overflow-x:hidden}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2{line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;margin-bottom:.5rem}
+section{max-width:1040px;margin:0 auto;padding:44px 16px}
+.lead{color:var(--dim);max-width:36em;margin-bottom:22px}
+
+.btn{font-family:var(--mono);font-weight:700;font-size:.95rem;min-height:48px;padding:12px 20px;border-radius:8px;border:2px solid var(--lime);background:var(--lime);color:#17121f;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+
+/* editor window */
+.win{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{display:flex;background:var(--bar);font:400 .8rem/1 var(--mono);color:var(--dim)}
+.file{padding:14px 16px;background:var(--panel);border-top:2px solid var(--pink);color:var(--text)}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:20px 16px;transition:opacity .45s,transform .45s}
+.js #intro{display:flex}
+#intro.gone{opacity:0;transform:translateY(-24px);pointer-events:none}
+#intro .win{width:100%;max-width:680px;margin:0 auto}
+#term{font:400 clamp(.76rem,3.4vw,1rem)/1.75 var(--mono);padding:18px 14px;min-height:19em;white-space:pre-wrap;overflow-wrap:anywhere}
+#term .cmd::before{content:"$ ";color:var(--pink)}
+#term .warn{color:var(--amber)} #term .ok{color:var(--lime);font-weight:700}
+#term .typing::after{content:"";display:inline-block;width:.55em;height:1.1em;background:var(--lime);vertical-align:-.2em;margin-left:2px}
+.actions{max-width:680px;width:100%;margin:18px auto 0;min-height:56px;display:flex;justify-content:center}
+#open{width:100%;font-size:1.05rem;background:var(--pink);border-color:var(--pink)}
+[hidden]{display:none!important}
+
+/* hero */
+#hero{padding-top:32px;display:grid;gap:26px}
+h1{font-size:clamp(2.7rem,13.2vw,5.2rem);font-weight:800;letter-spacing:-.02em}
+h1 .late{color:var(--pink)} h1 .name{color:var(--lime);display:block}
+.late-clock{font:400 .86rem/1.7 var(--mono);color:var(--dim);margin-top:18px}
+.late-clock b{display:block;color:var(--amber);font-size:1.12rem;font-variant-numeric:tabular-nums}
+.photo img{display:block;width:100%;height:auto}
+
+/* code */
+pre{font:400 clamp(.68rem,3.25vw,1.08rem)/1.95 var(--mono);padding:16px 14px 16px 0;counter-reset:l;white-space:pre-wrap}
+pre span.l{display:block;padding-left:3em;position:relative}
+pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:2em;text-align:right;color:#776889}
+.k{color:var(--pink)} .s{color:var(--lime)} .n{color:var(--amber)}
+
+/* gallery */
+.tabs{overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:46px;padding:0 12px;background:none;border:0;border-top:2px solid transparent;color:var(--dim);font:400 .8rem var(--mono)}
+.tabs button[aria-selected=true]{background:var(--panel);border-top-color:var(--pink);color:var(--text)}
+.shot img{display:block;width:100%;height:auto}
+.shot p{padding:18px 18px 22px;font-size:1.2rem;line-height:1.4}
+.shot code{display:block;font:400 .82rem var(--mono);color:var(--lime);margin-bottom:8px}
+
+/* readme */
+.readme{padding:24px 20px 28px;font-size:1.26rem;line-height:1.6}
+.readme h2{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.readme p+p{margin-top:.9em}
+.sign{color:var(--pink);font-weight:700}
+
+#excuse{font-size:1.3rem;line-height:1.4;padding:24px 20px;min-height:7.2em;display:flex;align-items:center}
+.foot{padding:0 20px 20px}
+
+.ps{margin-top:1.4em!important;padding-top:1.2em;border-top:1px dashed var(--line);font-size:1.1rem;color:var(--dim)}
+.log{list-style:none;padding:16px;font:400 clamp(.82rem,3.6vw,1rem)/1.6 var(--mono)}
+.log li{padding:7px 0 7px 14px;border-left:2px solid var(--line)}
+.log .w{color:var(--amber);border-color:var(--amber)} .log .g{color:var(--lime);border-color:var(--lime)}
+#posts{min-height:3.2em;margin-bottom:12px}
+#flagtext{margin-top:16px} #flagtext code{display:block;font:700 .9rem/1.6 var(--mono);color:var(--pink);margin-bottom:4px}
+.count{font:400 .82rem var(--mono);color:var(--dim);margin-bottom:8px}
+
+/* cake */
+#cake-sec{text-align:center}
+#cake-sec .lead{margin-inline:auto}
+#cake{background:none;border:0;padding:0;width:min(330px,88vw);border-radius:16px}
+#cake svg{display:block;width:100%;height:auto;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate;transition:opacity .25s}
+.smoke{opacity:0}
+.out .flame{opacity:0;animation:none}
+.out .smoke{animation:smoke 1.5s ease-out}
+@keyframes flick{to{transform:scale(.88,1.1) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translateY(-34px)}}
+#wish{min-height:5.2em;margin-top:14px;font-family:var(--mono);font-size:.95rem}
+#wish strong{color:var(--lime);display:block;font-size:1.1rem}
+
+/* roadmap */
+.road{list-style:none;padding:0;margin:0 0 30px}
+.road li{display:grid;grid-template-columns:3.6em 1fr;gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+.road .v{font:700 1rem/1.9 var(--mono);color:var(--pink)}
+.road b{font-size:1.22rem;line-height:1.3;display:block}
+.road p{color:var(--dim);line-height:1.45}
+.road i{font:400 .8rem/1.8 var(--mono);color:var(--amber)} .road .done i{color:var(--lime)}
+.split{display:grid;gap:24px}
+.ask{padding:22px 18px}
+.ask .q{font:700 1.05rem/1.5 var(--mono);margin-bottom:16px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choices .btn{flex:1 1 140px}
+#answer{margin-top:16px;min-height:4.8em}
+
+footer{text-align:center;padding:36px 16px 48px;font-family:var(--mono);font-size:.9rem;color:var(--dim)}
+
+/* status bar with the music switch */
+#status{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--pink);color:#17121f;font:700 .78rem/1 var(--mono);display:flex;justify-content:space-between;align-items:stretch;padding:0 max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left))}
+#status span{align-self:center}
+#music{background:none;border:0;min-height:44px;padding:0 10px;font:inherit}
+#music:focus-visible{outline-color:#17121f;outline-offset:-5px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+
+@media(min-width:800px){
+  section{padding-block:64px}
+  #hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:52px;min-height:calc(100vh - 44px)}
+  #hero .photo{max-width:430px;justify-self:end}
+  .shot{display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+  .shot p{font-size:1.6rem;padding:36px}
+  .readme{padding:40px 48px 44px}
+  .split{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Terminal intro">
+  <div class="win">
+    <div class="bar"><span class="file">terminal</span></div>
+    <div id="term"></div>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="skip">Skip intro</button>
+    <button class="btn" id="open" hidden>Open your surprise</button>
+  </div>
+</div>
+
+<main id="main">
+  <section id="hero">
+    <div>
+      <h1>Happy <span class="late">Belated</span> Birthday, <span class="name">Mahnoor!</span></h1>
+      <p class="late-clock">Deadline: 19 Dec. This wish is late by <b id="clock">a few days</b></p>
+    </div>
+    <div class="win photo">
+      <div class="bar"><span class="file">birthday.jpg</span></div>
+      <img src="photos/birthday.jpg" width="1080" height="1561" alt="Mahnoor smiling up at her phone for a selfie, holding a bouquet, with a birthday cake and lit candles in front of her">
+    </div>
+  </section>
+
+  <section>
+    <h2>Quick code review</h2>
+    <p class="lead">I checked the whole file. Nothing to fix.</p>
+    <div class="win">
+      <div class="bar"><span class="file">mahnoor.js</span></div>
+<pre><span class="l"><span class="k">const</span> mahnoor = {</span><span class="l">  role: <span class="s">"Content Creator"</span>,</span><span class="l">  contentQuality: <span class="s">"top tier"</span>,</span><span class="l">  friendshipStatus: <span class="s">"newly deployed"</span>,</span><span class="l">  bugsFound: <span class="n">0</span></span><span class="l">};</span></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who is sending this?</h2>
+    <p class="lead">Just Imad, your new friend. I am a bit of a technical person, so instead of a card you got a website.</p>
+  </section>
+
+  <section>
+    <h2>Then I found your content</h2>
+    <p class="lead">I thought I had just made a new friend. Then I found out you are also a really good content creator. Nobody warned me.</p>
+    <div class="win">
+      <div class="bar"><span class="file">discovery.log</span></div>
+      <ol class="log">
+        <li>Opened one post. Just to be polite.</li>
+        <li>Okay, that was actually really good.</li>
+        <li>Opened one more. For research.</li>
+        <li class="w">WARN: "one more" is running in a loop.</li>
+        <li class="w">WARN: getting a little obsessed with this feed.</li>
+        <li class="g">Fix not needed. Works as intended.</li>
+      </ol>
+      <div class="foot">
+        <p id="posts" aria-live="polite">Posts watched: 1. Okay, back to work now.</p>
+        <button class="btn" id="more">Just one more post</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open files</h2>
+    <p class="lead">A few favourites. Tap a tab to switch.</p>
+    <div class="win">
+      <div class="bar tabs" role="tablist" aria-label="Photos">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">photo1.jpg</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">photo2.jpg</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">photo3.jpg</button>
+      </div>
+      <div class="shot" role="tabpanel" id="p1" aria-labelledby="t1">
+        <img src="photos/photo1.jpg" width="1080" height="1186" alt="Mahnoor in a black sweater, pouting and looking to the side next to a decorated Christmas tree">
+        <p><code>// status: thinking...</code>Me, trying to come up with a good reason for the late wish.</p>
+      </div>
+      <div class="shot" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <img src="photos/photo2.jpg" width="1080" height="1272" alt="Mahnoor laughing and looking to the side in a hot pink outfit with a lime green embroidered vest">
+        <p><code>// theme: imported from here</code>Hot pink and lime green. Now you know who designed this website.</p>
+      </div>
+      <div class="shot" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <img src="photos/photo3.jpg" width="1080" height="1568" alt="Mahnoor smiling at the camera in a selfie, wearing the pink outfit and lime green vest">
+        <p><code>// smile.render(): success</code>No edits needed on this one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="win">
+      <div class="bar"><span class="file">README.md</span></div>
+      <div class="readme">
+        <h2>Hi Mahnoor!</h2>
+        <p>We only just started talking, but I'm really glad I found a good friend like you. I love your content, you're really good at it.</p>
+        <p>Your birthday wish got deployed a little late, but that is just how developers and deadlines work.</p>
+        <p>Keep creating, keep smiling. Happy Birthday once again!</p>
+        <p class="sign">- Imad</p>
+        <p class="ps">P.S. The effort you put into your posts really shows. Lots of people make content, but not everyone's content makes the day better. Yours does.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why was this late?</h2>
+    <p class="lead">A full investigation was done. Please pick the excuse you like best.</p>
+    <div class="win">
+      <div class="bar"><span class="file">incident-report.log</span></div>
+      <p id="excuse" aria-live="polite">It was ready on time. In my head.</p>
+      <div class="foot"><button class="btn" id="next">Try another excuse</button></div>
+    </div>
+  </section>
+
+  <section id="cake-sec">
+    <h2>Make a wish first</h2>
+    <p class="lead">Then tap the cake to blow out the candles.</p>
+    <button id="cake" aria-label="Blow out the candles">
+      <svg viewBox="0 0 330 300" aria-hidden="true">
+        <g id="candles"></g>
+        <ellipse cx="165" cy="272" rx="155" ry="17" fill="#3b2f4b"/>
+        <rect x="35" y="178" width="260" height="92" rx="14" fill="#ff4fa3"/>
+        <rect x="70" y="108" width="190" height="78" rx="14" fill="#f4eef9"/>
+        <path d="M70 122q0-14 14-14h162q14 0 14 14v14q-12 22-24 0-12 26-24 0-11 18-23 0-12 28-24 0-12 18-24 0-12 26-24 0-12 18-23 0-12 24-24 0z" fill="#b9f23c"/>
+        <text x="165" y="234" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="23" fill="#17121f">{ mahnoor }</text>
+      </svg>
+    </button>
+    <div id="wish" aria-live="polite"></div>
+    <button class="btn ghost" id="relight" hidden>Light them again</button>
+  </section>
+
+  <section>
+    <h2>Compatibility test</h2>
+    <p class="lead">Three questions. Very scientific. Written by me over a cup of chai.</p>
+    <div class="win">
+      <div class="bar"><span class="file">friendship.test.js</span></div>
+      <div class="ask">
+        <p class="count" id="qn">Test 1 of 3</p>
+        <p class="q" id="q" aria-live="polite">Chai or coffee?</p>
+        <div class="choices" id="opts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Some warnings I could not fix</h2>
+    <p class="lead">I did one last check before sending this. No errors, but these keep showing up.</p>
+    <div class="win">
+      <div class="bar"><span class="file">lint-results.txt</span></div>
+      <ol class="log">
+        <li class="w">That smile in photo2.jpg is too bright. Lost focus for 4 minutes.</li>
+        <li class="w">Messages from "Mahnoor" get opened faster than all the others.</li>
+        <li class="w">Found smiling at the phone while reading chat. Cause unknown.</li>
+        <li class="w">Time spent on this website: more than required. Reason left empty.</li>
+        <li class="g">Safe to ignore. Probably.</li>
+      </ol>
+      <div class="foot">
+        <button class="btn ghost" id="flag" aria-expanded="false" aria-controls="flagtext">Show 1 hidden setting</button>
+        <p id="flagtext" hidden><code>chai_together_someday: "maybe"</code>No rush, no timeout. It just looks nice written there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Friendship roadmap</h2>
+    <p class="lead">The birthday is over, but this friendship is just getting started. Here is the plan.</p>
+    <ol class="road">
+      <li class="done"><span class="v">v0.1</span><div><b>First hello</b><p>Small commit, good start.</p><i>shipped</i></div></li>
+      <li class="done"><span class="v">v0.2</span><div><b>Birthday wish</b><p>You are looking at it.</p><i>shipped late</i></div></li>
+      <li><span class="v">v1.0</span><div><b>Good talks, bad jokes</b><p>The bad jokes are my department. You have seen the samples above.</p><i>in progress</i></div></li>
+      <li><span class="v">v1.1</span><div><b>Cheering for your content</b><p>Free plan, unlimited hype, no ads.</p><i>in progress</i></div></li>
+      <li><span class="v">v1.2</span><div><b>Next birthday wish, on time</b><p>19 December, 12:00 AM sharp. Take a screenshot as proof.</p><i>high priority</i></div></li>
+      <li><span class="v">v2.0</span><div><b>Upgrade from "new friend" to "old friend"</b><p>No deadline on this one. We have seen how I am with deadlines.</p><i>long term support</i></div></li>
+    </ol>
+    <div class="split">
+      <div class="win">
+        <div class="bar"><span class="file">friendship.yml</span></div>
+<pre><span class="l"><span class="k">friendship:</span></span><span class="l">  <span class="k">pressure:</span> <span class="n">0</span></span><span class="l">  <span class="k">reply_time:</span> <span class="s">"whenever you are free"</span></span><span class="l">  <span class="k">formality:</span> <span class="s">"disabled"</span></span><span class="l">  <span class="k">chai:</span> <span class="s">"always running"</span></span><span class="l">  <span class="k">late_wishes:</span> <span class="s">"fixed (hopefully)"</span></span></pre>
+      </div>
+      <div class="win">
+        <div class="bar"><span class="file">terminal</span></div>
+        <div class="ask">
+          <p class="q">Continue this friendship? [Y/n]</p>
+          <div class="choices">
+            <button class="btn" id="yes">Y, continue</button>
+            <button class="btn ghost" id="no">n, let me think</button>
+          </div>
+          <p id="answer" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Made with code and chai by Imad</footer>
+
+<div id="status"><span>new-friendship*</span><button id="music">▶ Play One Love</button></div>
+<audio id="audio" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/cd/39/c5cd39fb-c2fc-0943-dbc0-102078023d8b/mzaf_9648427574188370554.plus.aac.p.m4a" loop autoplay preload="auto"></audio>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- confetti ---------- */
+const cv = $('confetti'), cx = cv.getContext('2d');
+let bits = [], running = false;
+function confetti(count = 130) {
+  if (calm) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ['#ff4fa3', '#b9f23c', '#ffc861', '#f4eef9'];
+  for (let i = 0; i < count; i++) {
+    const left = i % 2;
+    bits.push({
+      x: left ? -10 : innerWidth + 10, y: innerHeight * .65,
+      vx: (left ? 1 : -1) * (2 + Math.random() * innerWidth / 75), vy: -7 - Math.random() * 12,
+      r: Math.random() * 6, vr: Math.random() * .3 - .15,
+      c: colors[i % 4], t: ['{ }', ';', '</>', null, null, null][i % 6], s: 6 + Math.random() * 6
+    });
+  }
+  if (!running) { running = true; requestAnimationFrame(draw); }
+}
+function draw() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  bits = bits.filter(b => b.y < innerHeight + 30);
+  for (const b of bits) {
+    b.vy += .27; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c;
+    if (b.t) { cx.font = '700 15px monospace'; cx.fillText(b.t, 0, 0); }
+    else cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+    cx.restore();
+  }
+  if (bits.length) requestAnimationFrame(draw); else running = false;
+}
+
+/* ---------- song: official Apple Music preview, looped ----------
+   Starts as soon as the link opens where the browser allows it. Phones block
+   sound until the first tap, so there the first tap anywhere starts it. */
+const audio = $('audio'), music = $('music');
+let wanted = true;
+audio.volume = .55;
+const play = () => audio.play().catch(() => {});
+const label = () => { music.textContent = audio.paused ? '▶ Play One Love' : '❚❚ Pause One Love'; };
+audio.onplay = () => { wanted = false; label(); };
+audio.onpause = label;
+audio.onerror = () => { wanted = false; music.hidden = true; };
+play();
+document.addEventListener('click', e => {
+  if (wanted && !music.contains(e.target)) play();
+});
+music.onclick = () => { wanted = false; audio.paused ? play() : audio.pause(); };
+
+/* ---------- terminal intro ---------- */
+const lines = [
+  ['cmd', 'git checkout -b new-friendship'],
+  ['cmd', 'npm install good-vibes'],
+  ['cmd', './deploy-birthday-wish.sh --to=Mahnoor'],
+  ['warn', 'WARN: deadline was 19 Dec. Developer is late, as usual.'],
+  ['ok', 'Build successful']
+];
+let skipped = calm;
+const intro = $('intro'), main = $('main');
+document.body.classList.add('locked');
+main.inert = true;
+(async () => {
+  for (const [cls, text] of lines) {
+    const row = document.createElement('div');
+    row.className = cls + ' typing';
+    $('term').append(row);
+    if (cls === 'cmd') {
+      for (const ch of text) {
+        if (skipped) break;
+        row.textContent += ch;
+        await sleep(34);
+      }
+    }
+    row.textContent = text;
+    if (!skipped) await sleep(cls === 'warn' ? 1000 : 420);
+    row.classList.remove('typing');
+  }
+  $('skip').hidden = true;
+  $('open').hidden = false;
+  $('open').focus({ preventScroll: true });
+})();
+$('skip').onclick = () => { skipped = true; };
+$('open').onclick = () => {
+  intro.classList.add('gone');
+  main.inert = false;
+  document.body.classList.remove('locked');
+  scrollTo(0, 0);
+  setTimeout(() => { intro.hidden = true; confetti(170); }, 450);
+};
+
+/* ---------- late counter ---------- */
+const due = new Date(2026, 11, 19).getTime();
+function tick() {
+  const s = Math.max(0, Math.floor((Date.now() - due) / 1000));
+  $('clock').textContent = `${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`;
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- photo tabs ---------- */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function show(tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => show(t);
+  t.onkeydown = e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
+  };
+});
+
+/* ---------- excuses ---------- */
+const excuses = [
+  'It was ready on time. In my head.',
+  'Somewhere in the world it is still 19 December. Probably.',
+  'I wanted yours to stand out from all the on-time wishes.',
+  'It got stuck between "I will do it today" and "I will do it tomorrow".',
+  'My chai break ran slightly over.',
+  'I was busy watching your content. So technically, this is on you.',
+  'Okay, the truth: no excuse. I was just late. Sorry!'
+];
+let ex = 0;
+$('next').onclick = () => {
+  ex = (ex + 1) % excuses.length;
+  $('excuse').textContent = excuses[ex];
+  $('next').textContent = ex === excuses.length - 1 ? 'Start again' : 'Try another excuse';
+};
+
+/* ---------- cake (number of candles is just decoration) ---------- */
+$('candles').innerHTML = [100, 132, 165, 198, 230].map((x, i) => `
+  <g class="candle">
+    <rect x="${x - 5}" y="62" width="10" height="50" rx="3" fill="${i % 2 ? '#b9f23c' : '#ff4fa3'}"/>
+    <path class="flame" d="M${x} 24q13 18 9 28a9 9 0 0 1-18 0q-4-10 9-28z" fill="#ffc861"/>
+    <circle class="smoke" cx="${x}" cy="48" r="6" fill="#ab9dbd"/>
+  </g>`).join('');
+const candles = [...document.querySelectorAll('.candle')];
+let blown = false;
+$('cake').onclick = async () => {
+  if (blown) return;
+  blown = true;
+  for (const c of candles) { c.classList.add('out'); if (!calm) await sleep(170); }
+  $('wish').innerHTML = '<strong>Wish committed successfully</strong>No rollbacks allowed on this one.';
+  $('relight').hidden = false;
+  confetti(170);
+};
+$('relight').onclick = () => {
+  blown = false;
+  candles.forEach(c => c.classList.remove('out'));
+  $('wish').textContent = '';
+  $('relight').hidden = true;
+  $('cake').focus({ preventScroll: true });
+};
+
+/* ---------- one more post ---------- */
+const posts = [
+  'Posts watched: 2. That was the last one, promise.',
+  'Posts watched: 5. Meeting started. Camera off.',
+  'Posts watched: 11. Work can wait a little.',
+  'Posts watched: 24. My chai went cold.',
+  'Posts watched: all of them. Now waiting for the next upload like a normal person.'
+];
+let pi = 0;
+$('more').onclick = () => {
+  $('posts').textContent = posts[pi++];
+  if (pi === posts.length) { $('more').textContent = 'Out of posts. Please upload.'; $('more').disabled = true; }
+};
+
+/* ---------- compatibility test ---------- */
+const quiz = [
+  ['Chai or coffee?', ['Chai', 'Coffee']],
+  ['Usual reason for a late reply?', ['Was busy', 'Forgot']],
+  ['My jokes so far?', ['Funny', 'Please stop']]
+];
+let qi = 0;
+function ask() {
+  $('opts').replaceChildren();
+  if (qi === quiz.length) {
+    $('qn').textContent = '3 passed, 0 failed';
+    $('q').textContent = 'Result: 100% compatible. Yes, every answer gives 100%. I wrote the test, so a little favouritism is allowed.';
+    confetti(80);
+    return;
+  }
+  $('qn').textContent = `Test ${qi + 1} of ${quiz.length}`;
+  $('q').textContent = quiz[qi][0];
+  quiz[qi][1].forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'btn ghost'; b.textContent = t;
+    b.onclick = () => { qi++; ask(); $('opts').querySelector('button')?.focus({ preventScroll: true }); };
+    $('opts').append(b);
+  });
+}
+ask();
+
+/* ---------- hidden setting ---------- */
+$('flag').onclick = () => {
+  const open = $('flagtext').hidden;
+  $('flagtext').hidden = !open;
+  $('flag').setAttribute('aria-expanded', open);
+  $('flag').textContent = open ? 'Hide it again, quickly' : 'Show 1 hidden setting';
+};
+
+/* ---------- continue? ---------- */
+$('yes').onclick = () => {
+  $('answer').textContent = 'Great choice. Send me a screenshot, because this page cannot tell me what you picked.';
+  confetti();
+};
+$('no').onclick = () => {
+  $('answer').textContent = 'No problem and no pressure. The cake and the birthday wish are still yours.';
+};
+</script>
+</body>
+</html>
