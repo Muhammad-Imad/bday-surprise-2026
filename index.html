@@ -65,10 +65,15 @@ pre span.l{display:block;padding-left:3em;position:relative}
 pre span.l::before{counter-increment:l;content:counter(l);position:absolute;left:0;width:2em;text-align:right;color:#776889}
 .k{color:var(--pink)} .s{color:var(--lime)} .n{color:var(--amber)}
 
+/* feed */
+.feed{display:grid;gap:24px}
+.posts{display:grid;gap:6px}
+.posts img{display:block;width:100%;height:auto}
+.feed figcaption{padding:14px 18px 18px;font-size:1.15rem}
+a.file{text-decoration:none;color:var(--lime);font-weight:700}
+
 /* gallery */
-.tabs{overflow-x:auto}
-.tabs button{flex:1 0 auto;min-height:46px;padding:0 12px;background:none;border:0;border-top:2px solid transparent;color:var(--dim);font:400 .8rem var(--mono)}
-.tabs button[aria-selected=true]{background:var(--panel);border-top-color:var(--pink);color:var(--text)}
+.stack{display:grid;gap:24px}
 .shot img{display:block;width:100%;height:auto}
 .shot p{padding:18px 18px 22px;font-size:1.2rem;line-height:1.4}
 .shot code{display:block;font:400 .82rem var(--mono);color:var(--lime);margin-bottom:8px}
@@ -134,6 +139,8 @@ footer{text-align:center;padding:36px 16px 48px;font-family:var(--mono);font-siz
   .shot{display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
   .shot p{font-size:1.6rem;padding:36px}
   .readme{padding:40px 48px 44px}
+  .feed{grid-template-columns:440px 1fr;align-items:start}
+  .feed>div{position:sticky;top:24px}
   .split{grid-template-columns:1fr 1fr;align-items:start}
 }
 @media(prefers-reduced-motion:reduce){
@@ -185,6 +192,21 @@ footer{text-align:center;padding:36px 16px 48px;font-family:var(--mono);font-siz
   <section>
     <h2>Then I found your content</h2>
     <p class="lead">I thought I had just made a new friend. Then I found out you are also a really good content creator. Nobody warned me.</p>
+    <div class="feed">
+    <figure class="win">
+      <div class="bar"><a class="file" href="https://www.instagram.com/mahnooryaps/" target="_blank" rel="noopener">@mahnooryaps</a></div>
+      <div class="posts">
+        <img src="photos/feed-01.jpg" width="437" height="540" loading="lazy" alt="Mahnoor in a black sweatshirt, talking to the camera">
+        <img src="photos/feed-03.jpg" width="436" height="540" loading="lazy" alt="Mahnoor cutting a birthday cake, captioned Pre Birthday Vlog">
+        <img src="photos/feed-05.jpg" width="435" height="581" loading="lazy" alt="Mahnoor smiling in a pink outfit and lime green vest">
+        <img src="photos/feed-07.jpg" width="437" height="581" loading="lazy" alt="Mahnoor with hands on hips, captioned strawberry matcha fitcheck">
+        <img src="photos/feed-08.jpg" width="435" height="581" loading="lazy" alt="Mahnoor waving at the camera, captioned i love female friendships">
+        <img src="photos/feed-09.jpg" width="436" height="581" loading="lazy" alt="Mahnoor spinning and smiling, hair flying">
+        <img src="photos/feed-11.jpg" width="435" height="574" loading="lazy" alt="Mahnoor in a black sweater beside a decorated Christmas tree">
+        <img src="photos/feed-12.jpg" width="436" height="574" loading="lazy" alt="Mahnoor holding a round product up to the camera">
+      </div>
+      <figcaption>The feed responsible for all of this.</figcaption>
+    </figure>
     <div class="win">
       <div class="bar"><span class="file">discovery.log</span></div>
       <ol class="log">
@@ -200,28 +222,33 @@ footer{text-align:center;padding:36px 16px 48px;font-family:var(--mono);font-siz
         <button class="btn" id="more">Just one more post</button>
       </div>
     </div>
+    </div>
   </section>
 
   <section>
     <h2>Open files</h2>
-    <p class="lead">A few favourites. Tap a tab to switch.</p>
-    <div class="win">
-      <div class="bar tabs" role="tablist" aria-label="Photos">
-        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">photo1.jpg</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">photo2.jpg</button>
-        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">photo3.jpg</button>
-      </div>
-      <div class="shot" role="tabpanel" id="p1" aria-labelledby="t1">
+    <p class="lead">A few favourites.</p>
+    <div class="stack">
+      <div class="win">
+      <div class="bar"><span class="file">photo1.jpg</span></div>
+      <div class="shot">
         <img src="photos/photo1.jpg" width="1080" height="1186" alt="Mahnoor in a black sweater, pouting and looking to the side next to a decorated Christmas tree">
         <p><code>// status: thinking...</code>Me, trying to come up with a good reason for the late wish.</p>
       </div>
-      <div class="shot" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      </div>
+      <div class="win">
+      <div class="bar"><span class="file">photo2.jpg</span></div>
+      <div class="shot">
         <img src="photos/photo2.jpg" width="1080" height="1272" alt="Mahnoor laughing and looking to the side in a hot pink outfit with a lime green embroidered vest">
         <p><code>// theme: imported from here</code>Hot pink and lime green. Now you know who designed this website.</p>
       </div>
-      <div class="shot" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      </div>
+      <div class="win">
+      <div class="bar"><span class="file">photo3.jpg</span></div>
+      <div class="shot">
         <img src="photos/photo3.jpg" width="1080" height="1568" alt="Mahnoor smiling at the camera in a selfie, wearing the pink outfit and lime green vest">
         <p><code>// smile.render(): success</code>No edits needed on this one.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -439,24 +466,6 @@ function tick() {
   $('clock').textContent = `${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`;
 }
 tick(); setInterval(tick, 1000);
-
-/* ---------- photo tabs ---------- */
-const tabs = [...document.querySelectorAll('[role=tab]')];
-function show(tab) {
-  tabs.forEach(t => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute('aria-controls')).hidden = !on;
-  });
-}
-tabs.forEach((t, i) => {
-  t.onclick = () => show(t);
-  t.onkeydown = e => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
-  };
-});
 
 /* ---------- excuses ---------- */
 const excuses = [
